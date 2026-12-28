@@ -1,0 +1,9 @@
+<script>
+const bars=[...document.querySelectorAll('.hud')],counts=()=>bars.map(b=>b.querySelector('b').textContent).join(',')
+const result=[counts(),...bars.map(b=>[b.offsetWidth,b.offsetHeight,b.querySelectorAll('i').length,b.querySelectorAll('.row button').length].join('/'))]
+document.querySelector('[aria-label="Gain Fear"]').click()
+result.push(counts())
+document.querySelector('[aria-label="Spend Fear"]').click()
+result.push(counts(),bars[1].querySelector('output').textContent)
+document.body.dataset.result=result.join('|')
+</script>
