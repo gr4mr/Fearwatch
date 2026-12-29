@@ -23,7 +23,7 @@ async function init(){
  })
  if(page==='index'){
    root.style.cssText='padding:14px;display:grid;gap:12px;background:#231e26'
-   root.innerHTML='<strong>FEARWATCH</strong><div><button>Reopen</button> <button>Reset position</button></div><label><input type="checkbox"> Sound on this browser</label><label>Volume <input type="range" min="0" max="100"><output></output></label><button>Test metallic cue</button>'
+   root.innerHTML='<strong>FEARWATCH</strong><div><button>Reopen</button> <button>Reset position</button></div><label><input type="checkbox"> Sound on this browser</label><label>Volume <input type="range" min="0" max="100"><output></output></label><button>Test sword slash</button>'
    const [open,reset,test]=root.querySelectorAll('button')
    const [on,volume]=root.querySelectorAll('input')
    const audio=sound(settings)
@@ -76,3 +76,4 @@ async function init(){
  await state.start()
  setInterval(state.sync,15000)
 }
+
