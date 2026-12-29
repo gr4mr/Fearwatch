@@ -36,7 +36,7 @@ jobs:
 
 ## Playing
 
-The background opens a screen-anchored popover and tracks the toolbar badge separately. Drag the dotted handle and release to move. With the handle focused, use arrows for 24 px steps or Home to reset. The action menu can reopen the bar or reset its position. Resize checks run every 1.5 seconds. Storage restrictions may prevent restoring a position. Only normalized placement is saved per room and local player on this browser.
+The background opens a screen-anchored popover and tracks the toolbar badge separately. Drag the dotted handle and release to move. With the handle focused, use arrows for 24 px steps or Home to reset. Use Hide or Show in the Fearwatch menu. Each browser remembers visibility per room and player when local storage is available. While hidden, the toolbar count stays current and the overlay is silent. Reset position keeps a hidden bar hidden. Resize checks run every 1.5 seconds. Storage restrictions may prevent restoring a position. Visibility and normalized placement are saved per room and local player on this browser.
 
 GM + and − change the pool by one. Use one editing GM at a time. Each HUD queues its own writes, but simultaneous GMs in a mock both read zero and wrote one. There is no atomic compare-and-swap. Allow changes to finish before moving or closing the HUD because relocation replaces its iframe. GM controls and role checks are UI safeguards. Public room metadata is not a security boundary. Only value, revision and changedAt are shared under com.fearwatch.v1. No scene writes or external services.
 
