@@ -2,7 +2,8 @@
 .hud{width:304px;max-width:100%;height:84px;border:1px solid #7f5552;border-radius:13px;background:linear-gradient(145deg,#29232b,#19191f);padding:0 12px;box-shadow:0 3px 6px #0005;user-select:none}
 .gm{width:350px;height:96px}
 .grip{display:block;width:68px;height:16px;margin:auto;border:0;cursor:grab;touch-action:none;position:relative;background:transparent}
-.grip:after{content:'';position:absolute;inset:4px 16px;background:radial-gradient(circle,#b29c97 1px,transparent 1.3px) center/7px 4px}
+.grip:after{content:'';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:4px;height:4px;border-radius:50%;background:#c9afa7;box-shadow:-9px 0 #c9afa7,9px 0 #c9afa7;pointer-events:none}
+.grip:active{cursor:grabbing}
 .row,footer{display:flex;align-items:center;gap:6px}.row{height:28px}.gm .row{height:31px}
 svg{width:23px;color:#d78c89}strong{font-size:11px;letter-spacing:4px;color:#eab9a6}b{font-size:25px;margin-left:17px;font-variant-numeric:tabular-nums}span{color:#b29c97;margin-right:auto;font-size:12px}
 .row button{font:bold 23px/26px system-ui;width:31px;height:28px;padding:0}.row button:last-child{background:#69323e;border-color:#ba5964}

@@ -1,10 +1,11 @@
+import {feedback} from './feedback.js'
 import {sound} from './audio.js'
 export function hud(root,gm,settings,change,move){
  root.className=gm?'hud gm':'hud'
  root.innerHTML='<button class="grip" aria-label="Move Fear bar with arrows. Home resets" title="Drag or use arrows · Home resets"></button><div class="row"><svg viewBox="0 0 24 20" aria-hidden="true"><path d="M1 10Q12 -6 23 10Q12 26 1 10Z" fill="none" stroke="currentColor"/><path d="M12 3L15.5 10 12 17 8.5 10Z" fill="currentColor"/></svg><strong>FEAR</strong><b>–</b><span>/ 12</span>'+(gm?'<button aria-label="Spend Fear">−</button><button aria-label="Gain Fear">+</button>':'')+'</div><div class="slots">'+ '<i></i>'.repeat(12)+'</div><footer><button>Enable sound</button><output aria-live="polite"></output></footer>'
  const [grip,...buttons]=root.querySelectorAll('button'), enable=buttons.pop()
  const eye=root.querySelector('svg'), out=root.querySelector('output')
- const audio=sound(settings)
+ const audio=sound(settings),label=feedback()
  function refresh(){enable.hidden=!audio.blocked()}
  function unlock(){audio.unlock().then(refresh).catch(refresh)}
  root.addEventListener('pointerdown',unlock)
@@ -42,8 +43,8 @@ export function hud(root,gm,settings,change,move){
      pip.getAnimations().forEach(a=>a.cancel())
      if(!reduced&&(i<n)!==(i<n-d))pip.animate(d>0?[{filter:'brightness(1.9)'},{filter:'brightness(1)'}]:[{background:'#75454a',borderColor:'#eab9a6',transform:'scale(.91)'},{}],380)
    })
-   if(!d)return
-   message(d>0?'+'+d+' GAINED':'−'+Math.abs(d)+' SPENT')
+   if(!d){label(0);out.textContent='';return}
+   message(label(d))
    eye.getAnimations().forEach(a=>a.cancel())
    const red={color:'#ff394b',filter:'drop-shadow(0 0 5px #ff193d)'}
    eye.animate(reduced?[red,red]:[{}, {...red,offset:.17},{}],reduced?320:600)

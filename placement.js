@@ -12,3 +12,24 @@ export async function show(api,id,url,box,replace){
   await api.open({id,url,width,height,anchorPosition,anchorReference:'POSITION',
     transformOrigin:{vertical:'TOP',horizontal:'LEFT'},disableClickAway:true,hidePaper:true,marginThreshold:0})
 }
+export async function retry(operation, wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))){
+  for(const delay of [0,200,500,1000,2000,4000]){
+    if(delay)await wait(delay)
+    try{return await operation()}
+    catch(error){if(delay===4000)throw error}
+  }
+}
+
+// A resize never resurrects a closed HUD. Startup and explicit moves can
+// replace a stale popover left behind by a previous background frame.
+export async function present(api,id,url,makeBox,last,resize,wait){
+  return retry(async()=>{
+    const [w,h]=await Promise.all([api.viewport.getWidth(),api.viewport.getHeight()])
+    if(!(w>0&&h>0))throw Error('Viewport not ready')
+    const size=w+','+h
+    if(resize&&(size===last||!last||!(await api.popover.getWidth(id))))return
+    const box=makeBox(w,h)
+    await show(api.popover,id,url,box,true)
+    return {size,box}
+  },wait)
+}
