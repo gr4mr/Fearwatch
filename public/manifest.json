@@ -1,14 +1,14 @@
 {
   "name": "Fearwatch",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "manifest_version": 1,
   "description": "A shared Daggerheart Fear pool with personal HUD placement.",
-  "icon": "./eye.svg",
-  "background_url": "./background.html",
+  "icon": "/Fearwatch/eye.svg",
+  "background_url": "/Fearwatch/background.html",
   "action": {
     "title": "Fearwatch",
-    "icon": "./eye.svg",
-    "popover": "./index.html",
+    "icon": "/Fearwatch/eye.svg",
+    "popover": "/Fearwatch/index.html",
     "width": 280,
     "height": 245
   }
